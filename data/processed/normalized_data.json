@@ -1,0 +1,178 @@
+{
+    "authentication": [
+        {
+            "timestamp": "Nov 24 09:14:02",
+            "source": "authentication",
+            "host": "nexora-lab",
+            "event_type": "authentication",
+            "src_ip": "Missing",
+            "dest_ip": "Missing",
+            "src_port": "Missing",
+            "dest_port": "Missing",
+            "severity": "Missing",
+            "category": "Missing",
+            "action": "Missing",
+            "message": "Failed password for invalid user admin from 192.0.2.10 port 51244 ssh2"
+        },
+        {
+            "timestamp": "Nov 24 09:14:18",
+            "source": "authentication",
+            "host": "nexora-lab",
+            "event_type": "authentication",
+            "src_ip": "Missing",
+            "dest_ip": "Missing",
+            "src_port": "Missing",
+            "dest_port": "Missing",
+            "severity": "Missing",
+            "category": "Missing",
+            "action": "Missing",
+            "message": "Failed password for user analyst from 192.0.2.10 port 51251 ssh2"
+        },
+        {
+            "timestamp": "Nov 24 09:16:41",
+            "source": "authentication",
+            "host": "nexora-lab",
+            "event_type": "authentication",
+            "src_ip": "Missing",
+            "dest_ip": "Missing",
+            "src_port": "Missing",
+            "dest_port": "Missing",
+            "severity": "Missing",
+            "category": "Missing",
+            "action": "Missing",
+            "message": "analyst : TTY=pts/0 ; PWD=/home/analyst ; USER=root ; COMMAND=/usr/bin/systemctl status ssh"
+        }
+    ],
+    "endpoint": [
+        {
+            "timestamp": "Nov 24 09:13:55",
+            "source": "endpoint",
+            "host": "nexora-lab",
+            "event_type": "endpoint",
+            "src_ip": "Missing",
+            "dest_ip": "Missing",
+            "src_port": "Missing",
+            "dest_port": "Missing",
+            "severity": "Missing",
+            "category": "Missing",
+            "action": "Missing",
+            "message": "Started Session 12 of User analyst."
+        },
+        {
+            "timestamp": "Nov 24 09:15:03",
+            "source": "endpoint",
+            "host": "nexora-lab",
+            "event_type": "endpoint",
+            "src_ip": "Missing",
+            "dest_ip": "Missing",
+            "src_port": "Missing",
+            "dest_port": "Missing",
+            "severity": "Missing",
+            "category": "Missing",
+            "action": "Missing",
+            "message": "[ 1842.510200] audit: type=1100 audit(1795502103.120:91): pid=2418 uid=0 auid=1001 msg='op=PAM:authentication acct=\"analyst\" exe=\"/usr/sbin/sshd\" res=failed'"
+        },
+        {
+            "timestamp": "Nov 24 09:17:22",
+            "source": "endpoint",
+            "host": "nexora-lab",
+            "event_type": "endpoint",
+            "src_ip": "Missing",
+            "dest_ip": "Missing",
+            "src_port": "Missing",
+            "dest_port": "Missing",
+            "severity": "Missing",
+            "category": "Missing",
+            "action": "Missing",
+            "message": "<info> device (eth0): state change: activated -> deactivating"
+        }
+    ],
+    "firewall": [
+        {
+            "timestamp": "Nov 24 09:14:02",
+            "source": "firewall",
+            "host": "Missing",
+            "event_type": "firewall",
+            "src_ip": "192.0.2.10",
+            "dest_ip": "198.51.100.20",
+            "src_port": "51244",
+            "dest_port": "22",
+            "severity": "Missing",
+            "category": "Missing",
+            "action": "BLOCK",
+            "message": "TCP"
+        },
+        {
+            "timestamp": "Nov 24 09:14:18",
+            "source": "firewall",
+            "host": "Missing",
+            "event_type": "firewall",
+            "src_ip": "192.0.2.10",
+            "dest_ip": "198.51.100.20",
+            "src_port": "51251",
+            "dest_port": "22",
+            "severity": "Missing",
+            "category": "Missing",
+            "action": "BLOCK",
+            "message": "TCP"
+        },
+        {
+            "timestamp": "Nov 24 09:18:09",
+            "source": "firewall",
+            "host": "Missing",
+            "event_type": "firewall",
+            "src_ip": "203.0.113.5",
+            "dest_ip": "198.51.100.20",
+            "src_port": "53000",
+            "dest_port": "5353",
+            "severity": "Missing",
+            "category": "Missing",
+            "action": "BLOCK",
+            "message": "UDP"
+        }
+    ],
+    "suricata": [
+        {
+            "timestamp": "Missing",
+            "source": "suricata",
+            "host": "Missing",
+            "event_type": "alert",
+            "src_ip": "192.0.2.10",
+            "dest_ip": "Missing",
+            "src_port": "Missing",
+            "dest_port": "Missing",
+            "severity": 2,
+            "category": "Attempted Information Leak",
+            "action": "Missing",
+            "message": "NEXORA TEST SSH Repeated Authentication Attempts"
+        },
+        {
+            "timestamp": "Missing",
+            "source": "suricata",
+            "host": "Missing",
+            "event_type": "alert",
+            "src_ip": "192.0.2.10",
+            "dest_ip": "Missing",
+            "src_port": "Missing",
+            "dest_port": "Missing",
+            "severity": 2,
+            "category": "Potentially Bad Traffic",
+            "action": "Missing",
+            "message": "NEXORA TEST SSH Login Failure Pattern"
+        },
+        {
+            "timestamp": "Missing",
+            "source": "suricata",
+            "host": "Missing",
+            "event_type": "alert",
+            "src_ip": "203.0.113.5",
+            "dest_ip": "Missing",
+            "src_port": "Missing",
+            "dest_port": "Missing",
+            "severity": 3,
+            "category": "Misc activity",
+            "action": "Missing",
+            "message": "NEXORA TEST Unusual UDP Service Discovery"
+        }
+    ]
+}

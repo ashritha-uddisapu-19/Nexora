@@ -1,0 +1,3 @@
+Nov 24 09:14:02 nexora-lab sshd[2418]: Failed password for invalid user admin from 192.0.2.10 port 51244 ssh2
+Nov 24 09:14:18 nexora-lab sshd[2418]: Failed password for user analyst from 192.0.2.10 port 51251 ssh2
+Nov 24 09:16:41 nexora-lab sudo[2490]: analyst : TTY=pts/0 ; PWD=/home/analyst ; USER=root ; COMMAND=/usr/bin/systemctl status ssh
