@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NEXORA | SOC Dashboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static',filename='css/style.css') }}">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script></head>
+<body><div class="layout">
+<aside class="sidebar">
+ <a class="brand" href="/"><span class="logo">N</span><span><b>NEXORA</b><small>INTELLIGENT SOC</small></span></a>
+ <div class="navtitle">WORKSPACE</div>
+ <a class="nav active" href="#overview">◫ &nbsp; Overview</a><a class="nav" href="#analytics">▥ &nbsp; Threat analytics</a><a class="nav" href="#incidents">⌘ &nbsp; Correlated groups</a><a class="nav" href="#events">≋ &nbsp; Event explorer</a>
+ <div class="navtitle gap">DATA SOURCES</div>
+ <div class="source"><i class="dot cyan"></i> Suricata IDS <b>●</b></div><div class="source"><i class="dot purple"></i> Authentication <b>●</b></div><div class="source"><i class="dot orange"></i> Firewall <b>●</b></div><div class="source"><i class="dot blue"></i> Endpoint <b>●</b></div>
+ <div class="sidebottom"><div class="pipeline"><small><i class="dot green"></i> DATA PIPELINE</small><b>Local dataset</b><span id="data-file">Checking file…</span></div><div class="profile"><span class="avatar">NX</span><span><b>Nexora Analyst</b><small>Security workspace</small></span></div></div>
+</aside>
+<main>
+<header><span>Workspace <em>/</em> <b>Security overview</b></span><div><label class="live"><i class="dot green"></i> LOCAL ANALYTICS</label><button id="refresh">↻</button><small id="updated">Loading…</small></div></header>
+<section class="heading" id="overview"><div><label class="eyebrow">◈ &nbsp; SECURITY OPERATIONS CENTER</label><h1>Security <span>Overview</span></h1><p>Unified visibility across your security telemetry and alert activity.</p></div><div class="online"><i class="dot green"></i><span><b>DATASET STATUS</b><small>Processed records</small></span></div></section>
+<section class="metrics">
+ <article class="metric cyan"><label>Total events</label><strong id="total">—</strong><small>Across all collected sources</small></article>
+ <article class="metric purple"><label>Alert events</label><strong id="alerts">—</strong><small>Alert-type records detected</small></article>
+ <article class="metric orange"><label>Blocked events</label><strong id="blocked">—</strong><small>Firewall records marked blocked</small></article>
+ <article class="metric green"><label>Data sources</label><strong id="sources">—</strong><small>Source categories in dataset</small></article>
+</section>
+<section class="grid" id="analytics">
+ <article class="panel wide"><div class="panelhead"><div><small>TELEMETRY</small><h2>Event activity</h2><p>Record volume grouped by available timestamp hour.</p></div><label>TIMELINE</label></div><div class="chart"><canvas id="activity"></canvas></div></article>
+ <article class="panel"><div class="panelhead"><div><small>DISTRIBUTION</small><h2>Events by source</h2><p>Telemetry composition.</p></div><label>SOURCES</label></div><div class="chart doughnut"><canvas id="sourceChart"></canvas></div><div id="sourceLegend" class="legend"></div></article>
+ <article class="panel"><div class="panelhead"><div><small>ALERT CONTEXT</small><h2>Severity values</h2><p>Original values, without remapping.</p></div><label>RAW VALUES</label></div><div class="chart"><canvas id="severity"></canvas></div></article>
+ <article class="panel"><div class="panelhead"><div><small>NETWORK ACTIVITY</small><h2>Top source IPs</h2><p>Most frequently observed addresses.</p></div><label>TOP 8</label></div><div class="chart"><canvas id="ips"></canvas></div></article>
+</section>
+<section class="lower" id="incidents">
+ <article class="panel"><div class="panelhead"><div><small>CORRELATION ENGINE</small><h2>Source-IP groups</h2><p>Prototype grouping based on shared source IP.</p></div><label>EXPERIMENTAL</label></div>
+ <div class="counts"><div><b id="incidentCount">—</b><small>Groups created</small></div><div><b id="uncorrelated">—</b><small>Uncorrelated records</small></div></div>
+ <div class="tablewrap"><table><thead><tr><th>GROUP ID</th><th>SOURCE IP</th><th>ALERT COUNT</th></tr></thead><tbody id="incidentRows"><tr><td colspan="3">Loading…</td></tr></tbody></table></div>
+ <p class="note">A shared source IP group is not proof of one confirmed attack incident.</p></article>
+ <article class="panel"><div class="panelhead"><div><small>FIREWALL TELEMETRY</small><h2>Observed actions</h2><p>Action values in normalized records.</p></div></div><div class="chart doughnut"><canvas id="actions"></canvas></div><div class="module"><i>✓</i><span><b>Feature integration</b><small id="featureStatus">Checking optional modules…</small></span></div></article>
+</section>
+<section class="panel events" id="events"><div class="panelhead eventhead"><div><small>PROCESSED DATA VIEW</small><h2>Recent security events</h2><p>Latest records in the normalized dataset.</p></div><input id="search" placeholder="⌕  Search events…"></div>
+<div class="tablewrap"><table><thead><tr><th>TIMESTAMP</th><th>SOURCE</th><th>EVENT TYPE</th><th>SOURCE IP</th><th>SEVERITY</th><th>DETAIL</th></tr></thead><tbody id="eventRows"><tr><td colspan="6">Loading events…</td></tr></tbody></table></div></section>
+<footer>NEXORA · INTELLIGENT SOC ALERT PRIORITIZATION <span>LOCAL DEVELOPMENT BUILD · v0.1</span></footer>
+</main></div><div id="toast"></div><script src="{{ url_for('static',filename='js/dashboard.js') }}"></script></body></html>
